@@ -18,14 +18,14 @@
 :root{color-scheme:light;--green:#18382c;--forest:#102d24;--gold:#c2a572;--ivory:#f3efe5;--ink:#252a28;--muted:#465650;--line:#d9cebb;--measure:72rem}
 *{box-sizing:border-box}
 html{scroll-padding-top:1rem}
-body{margin:0;color:var(--ink);background:var(--ivory);font-family:AppleGothic,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;line-height:1.65}
+body{margin:0;color:var(--ink);background:var(--ivory);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;line-height:1.65}
 a{color:inherit;text-underline-offset:.22em}
 a:focus-visible{outline:3px solid #b88336;outline-offset:4px}
 img{max-width:100%;display:block}
 h1,h2,h3,p{margin:0}
 h1,h2,h3{line-height:1.16;color:var(--green)}
-h1{font-size:clamp(2.5rem,6.4vw,5rem);letter-spacing:-.055em}
-h2{font-size:clamp(1.9rem,3.3vw,3.2rem);letter-spacing:-.037em}
+h1{font-size:clamp(2.5rem,6.4vw,5rem);letter-spacing:.005em}
+h2{font-size:clamp(1.9rem,3.3vw,3.2rem);letter-spacing:normal}
 h3{font-size:1.3rem}
 .wrap{width:min(var(--measure),calc(100% - 3rem));margin-inline:auto}
 .skip{position:absolute;left:1rem;top:.25rem;z-index:5;background:var(--ivory);padding:.4rem .8rem;transform:translateY(-150%)}
@@ -107,6 +107,15 @@ p{text-wrap:pretty}
  .book img{width:7rem}
  .episodes li{grid-template-columns:4.4rem minmax(0,1fr)}
 }
+body{font-size:1rem;line-height:1.7}
+:lang(ko){font-family:"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif}
+h2,h3{font-weight:650}
+html[lang=en] h2{font-family:Georgia,"Times New Roman",serif;font-weight:700}
+.hero h1{font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:clamp(2.6rem,5.5vw,4.6rem);letter-spacing:.012em;font-variant-ligatures:none;white-space:nowrap}
+.brand{font-family:Georgia,"Times New Roman",serif;font-weight:700;letter-spacing:.021em;font-variant-ligatures:none}
+.motto{font-family:Georgia,"Times New Roman",serif;font-weight:700;letter-spacing:.009em}
+.about-emblem{display:block;width:clamp(7.5rem,13vw,9.5rem);height:auto;margin-block-start:1.55rem;border-radius:50%;border:1px solid #d7b97b66}
+@media(max-width:30rem){.hero h1{font-size:clamp(1.8rem,8.1vw,2.45rem)}}
 </style>
 </head>
 <body id="top">
@@ -117,7 +126,7 @@ p{text-wrap:pretty}
   <div class="header-controls"><nav class="nav" aria-label="주 메뉴">
    <a href="#top">홈</a><a href="#books">도서</a><a href="#lumi">루미를 만나보세요</a><a href="#about">브랜드 소개</a>
   </nav>
-  <nav class="language" aria-label="언어 선택"><a href="/" lang="en" hreflang="en">English</a><span aria-hidden="true">/</span><a href="/ko/" lang="ko" hreflang="ko" aria-current="page">한국어</a></nav>
+  <nav class="language" aria-label="언어 선택"><a href="/?v=type-2" lang="en" hreflang="en">English</a><span aria-hidden="true">/</span><a href="/ko/?v=type-2" lang="ko" hreflang="ko" aria-current="page">한국어</a></nav>
   </div>
  </div>
 </header>
@@ -171,7 +180,7 @@ p{text-wrap:pretty}
   </div>
  </section>
  <section class="block about" id="about" aria-labelledby="about-title"><div class="wrap about-grid">
-  <div><h2 id="about-title">한 걸음씩 쌓아가는 삶</h2><p class="motto">Every Step Builds a Legacy.</p></div>
+  <div><h2 id="about-title">한 걸음씩 쌓아가는 삶</h2><p class="motto">Every Step Builds a Legacy.</p><img class="about-emblem" src="data:image/webp;base64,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" alt="FarmingRunner 공식 골드 심볼" width="152" height="152" loading="lazy"></div>
   <div class="about-copy">
    <p>FarmingRunner는 한국에서 출발한 독립 출판 브랜드이자 라이프스타일 미디어입니다. 투자 고전을 펴내고, 러닝과 예술, 문화와 여행을 통해 지혜와 건강, 행복을 찾아가는 이야기를 세계의 독자와 나눕니다.</p>
    <p>농부는 씨를 뿌리고 매일 돌보며 결실을 기다립니다. 마라토너는 자신의 페이스를 지키며 한 걸음씩 거리를 늘려 갑니다. FarmingRunner라는 이름에는 시간을 들여 가꾸고, 배운 것을 꾸준히 실천하겠다는 뜻을 담았습니다.</p>
