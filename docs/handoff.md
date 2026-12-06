@@ -8,3 +8,9 @@
 - 현재 상태: 공개 영문·국문 페이지의 새 도서 카드와 구매 링크 배포를 확인했다. 검증 내역은 verification.md 참고.
 
 - GitHub Organization 앱 연결 완료. 배포 커밋: 59a76fe309e0a8e3ac369b9761cdbc5dab711140.
+
+## GA4
+
+- 측정 ID: G-HC6J9T7V6H. 영문·국문 페이지의 head에 태그가 각각 1회 설치되고 공개 배포되었다.
+- Enhanced measurement가 활성화되어 외부 구매 링크 클릭은 click 이벤트의 link_url 기준으로 분석할 수 있다. 실제 GA4 보고서에서 수신 여부를 확인해야 한다.
+- 광고 개인화 신호 비활성화. 방문 통계는 GA4 계정에서 확인한다.
