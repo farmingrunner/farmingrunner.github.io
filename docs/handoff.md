@@ -18,3 +18,6 @@
 ## 2026-12-07 — 모바일 개선 영상
 - 영문·국문 Lumi & Clara 섹션: 개선본 9편, YouTube 공개 3편은 내장 재생, 나머지 6편은 게시가 확인된 X 링크로 연결. YouTube 예약 완료 후 실제 공개 주소를 확인하여 교체 가능. 기존 Investment Classics 6편과 도서·GA4는 유지.
 - 영상 고지: AI 가상 대화, 교육 목적, 투자 권유 아님, Moody’s 제휴·승인 없음. 기존 SNS 영상은 삭제하지 않는다.
+
+## Community — SNS 우선 문의
+- 영문·국문에 Community 섹션과 메뉴, 공식 YouTube/Instagram/X 링크를 추가. 초기 문의는 Instagram/X DM, 정식 협의 시 공식 이메일로 후속 연결. 공개 mailto 문의는 제거. 회원가입·RSS·뉴스레터·문의 양식 및 신규 데이터 수집 없음. 기존 GA4는 유지하며 별도 개인정보 검토 필요.

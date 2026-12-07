@@ -28,3 +28,6 @@
 - 실제 환경: Buffer에서 X 9편 및 YouTube 3편의 sent 상태 및 고유 링크 확인. YouTube 6편은 일일 게시 한도로 예약 처리.
 - 독립 대조: 각 영상 코드와 승인된 모바일 개선본을 연결한 게시 ID 및 실제 공개 URL을 매칭. 미공개 YouTube 링크는 추정하지 않고 X 링크 이용.
 - 미확인: 배포 후 실제 재생 및 예약 YouTube 영상 게시 결과. 공개 URL 확인 후 X 링크를 내장 YouTube로 교체 가능.
+
+## Community 섹션 검증
+- 각 HTML에 Community 섹션 1회, GA4 유지, 기존 Lumi 개선본 영상 영역 동일, 공개 mailto 제거, 공식 SNS 링크 및 영문·국문 문의 안내 확인. 모바일 반응형 CSS 포함. 실제 플랫폼 DM 수신 설정은 확인하지 못함.
