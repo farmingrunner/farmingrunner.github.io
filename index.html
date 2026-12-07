@@ -147,28 +147,17 @@ html[lang=en] h2{font-family:Georgia,"Times New Roman",serif;font-weight:700}
 @media(max-width:30rem){.clips{grid-template-columns:1fr}}
 .about-identity{display:flex;flex-direction:column;align-items:flex-start;gap:1.5rem}.about-tagline{margin-block-start:auto}
 
-/* Community — platform-first, no subscriber database */
-.community{padding-block:clamp(3rem,6vw,5rem);background:#102d24;color:#f3efe5;border-top:1px solid #c2a572}
-.community .community-kicker{color:#e7c98e;letter-spacing:.17em;font-size:.79rem;font-weight:750;text-transform:uppercase}
-.community-head{max-width:47rem;margin-bottom:2rem}
-.community h2{color:#f8edda;margin:.5rem 0 .7rem;font-size:clamp(2rem,4.5vw,3.6rem)}
-.community-head p:last-child{color:#e0e5dc;max-width:42rem}
-.community-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
-.social-card{display:flex;flex-direction:column;min-width:0;gap:.6rem;padding:1.4rem;border:1px solid #7c8b75;border-radius:.65rem;text-decoration:none;background:#18382c;color:#f3efe5;transition:background .18s,border-color .18s}
+/* Community — compact social links */
+.community{padding-block:1rem;background:#102d24;color:#f3efe5;border-top:1px solid #c2a572}
+.community-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:.65rem}
+.social-card{display:inline-flex;align-items:center;justify-content:center;gap:.55rem;min-height:44px;padding:.5rem .85rem;border:1px solid #788b79;border-radius:.4rem;text-decoration:none;background:#18382c;color:#f3efe5;transition:background .18s,border-color .18s}
 .social-card:hover{background:#234638;border-color:#e7c98e}
 .community a:focus-visible{outline:3px solid #f2d69c;outline-offset:4px}
-.social-card svg{width:2rem;height:2rem;color:#e7c98e}
-.social-card strong{font-size:1.25rem;color:#fff4df}
-.social-card span{color:#e0e5dc;font-size:.91rem}
-.social-card .social-action{margin-top:auto;padding-top:.7rem;color:#f2d69c;font-weight:700}
-.community-contact{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:2rem;align-items:center;margin-top:2rem;padding:1.5rem 0 0;border-top:1px solid #788b79}
-.community-contact h3{color:#f8edda;font-size:1.45rem;margin-bottom:.55rem}
-.community-contact p{color:#e0e5dc;font-size:.92rem}
-.community-contact .contact-actions{display:flex;flex-wrap:wrap;gap:.65rem;justify-content:flex-end}
+.social-card svg{width:1.3rem;height:1.3rem;flex:none;color:#e7c98e}
+.social-card .social-action{color:#f8edda;font-size:.85rem;font-weight:700;white-space:nowrap}
 .contact-actions a{padding:.72rem 1rem;border-radius:.35rem;background:#e7c98e;color:#102d24;text-decoration:none;font-weight:750;font-size:.9rem}
 .contact-actions a:hover{background:#fff0ca}
-.community-note{margin-top:1.45rem;font-size:.8rem;color:#d8e1d6}
-@media(max-width:48rem){.community-grid{grid-template-columns:1fr}.social-card{padding:1.1rem;gap:.35rem}.community-contact{grid-template-columns:1fr;gap:1rem}.community-contact .contact-actions{justify-content:flex-start}}
+@media(max-width:30rem){.community-grid{gap:.4rem}.social-card{padding:.5rem .6rem}}
 @media(prefers-reduced-motion:reduce){.social-card{transition:none}}
 
 /* Reader and partnership inquiries — visible near the top */
@@ -195,7 +184,7 @@ html[lang=en] h2{font-family:Georgia,"Times New Roman",serif;font-weight:700}
  <div class="wrap header-inner">
   <a class="brand" href="#top"><img src="data:image/webp;base64,UklGRpAJAABXRUJQVlA4IIQJAADQKwCdASqAAIAAPjEYiUOiIaEUCwTAIAMEsgBrFw4dX/WP4t+0/ss0n+nffPmdjK9an6/+wek7/QewD89+wB+mn+M/oHqV/qB7gP2V/s3sA/m39M/7v+D7CP+R9QD+8/5H//9gR6AHlY/tL8FP7Tfst8CP83/vH/d6wD//9b+oD+5dHh5h9seXd0R5j/x37N/j/y25Afgb/E+oF+G/yD++fk3+WfJxzGeoF6+/Nf89xjdt1xlNAD8t/6j7jvpd/jv/F/lPzA9t30H/0v8h8BH8r/qv++/vn7xd5P9svZm/ZUrhTUZZdBJBzUWN8HWwDpC3Zl+U3NQvh1XiDm7xtamB/mXJfowAf34XcRDXCb0mIb1cYuxfZn+/6WroKuhgaUH0/ynQSRjVc424/7k3w6fiCptNOj6N12p2sI6nUqKmEpEx3Mg/lb/DAYabsrol4g8Rtcq2JkV7DnVVfUpBekDhQ5zgh66IwAD+/kzmXOuh9d//NOc66wNLtdZnLukDCDtFIJTgQc9DiXsKXHqKNP2YbIWQE2eNp9weNFVyjBuUvgZ0lMMV4aMqtinIlxZkinkZAwn9J7/wvj2dlwaGg4uOdBP9cHz9FVVc2t6HNoSg3R6ljGP4hFYf/MAuHNv+CRuXFWzDK/69ySKlTDwUsminXak+BRBkzaEDzvCibWjftt/m8e74wDZ9WTS3Qr77+qNrVCJ4UZhvHOkUR5hzLIdnYFFE+3gGpya2n4ufCqjr3Y07TK8wdCGXipmT62g1Eu3uVVnbqILngYbpoqi/NzWfTl0sfnJ7M6Cnx/hS2j6t5ogMxOdpMwmhg28UHs+Fl0ENphUkjgrWBLRUG1SeI7J1ziOKeX6Sz2vlOnGjThMm1dve3Ycp0AbCoXzrHzMwxfPPzCYNJztow/y1v4nRP6kbVhMydrPpdx7342xTfZyfr3IyUUukHYY/6jn6eAnTrf/zX5/0gWgFXlDP3y4kqZe/LpTHCfNIjePqPbZPYuGdxl/iVp8H8zKcqC1YVRnAf7BVJeppsei4PzhH7TYQQAwbSMp/H9IlniMWB5gvDz25uqD9aJoRCRbc3LAYcKfpoz0XaaC8mKvtU12NFMmjJj8w0bDyp1CWpT0ziOtyaPSw7BbLzbS1OEDvKfRaMQeXOffvH1e/OGnThppgcvrrjLCRqr1Lmcrk09srHsKCtQsPNHgNQHU4Jw3gtvrhHRfVaUFcO6e0o221+vEAEKzeN4qsrb5/J7v/JUXVSJ8Pr/uNl2tMJLpXEOUEMubdHuNsT/oMhmuQMQP5lrcq3fQV0OvZx7gSWtgTe85s7h1Yicc5p5InuqLQ+eSaGHYBTiLe8fCz/+GrxF4KYfy6+mYH3djy8UzN55fx+f/QQ8S0i3Hlx34yD+J2oNmlugxf5wZFDuc9Nu9cR6xC+/En/xnYVOvhIMpIpf9wmVeeI+C95UnoNBULGgpHFVrD/n0FL72JxiGGqHTZEjz97Dax4Q/7qBCjmy6v4P93he6bGLRrGrPgMo0qwTrurh0RnZIxmfWJKxkGtoqZTSKUohOygphwlC64o8QQ755n4ZkgxtnZWOnHZcwJz4kLuIQu84xsymrKvyhKDodvNxVObrPo9YEwh0vW6y09lowxmuTa/qG07XNYDr3wgEJGtbma380np54mP4nWwR9Qd+9CHcj+A6xe+G80gugL8vfgwuaiJV+cl9lQl70mtAP2tHH7XG0bnvcyxTW2dhCMO4UhVzBnwkCPdzRGIDp8i12rwF6hhQ4TCUZJG8CXzHBwKoPyM5A6aB6et3AYSi/KyrqzSgO2H3nYYsYa1lN1+NZIjigLDPU7glhvu9+F7LSm1mxJb/dzFtIvlyjdVZTQvVSpNJKTZnF4IC5KsaTYU/vfYlnIQpq0XuXzxLdJuo3gePLjOexElIQ83Ebtv7StuN35B5RsJ87ltmFD1Hqz4Z14KCQ4rKRXEY65A7RjCf9p8M0AHMDiLiM2JdJ2y1u4HI8PHhH++KDWEdxtrhoS1yZ6A1x4wXmgb5ecUuHfnSLFjDi56Rz/girjCWjXn/yqWXObOgL45a88HoNh7fEsMJ9tPeep+WompQiO02Qu/cKuEE+BIN3wlRK0CVZHbxsqXhOxXEDTcZiawGMSznLF2Cz3pY56Xj8R8NGfxLiltPvALIoSx60dh6VIgrNBmC3VSvW8COvw4i6cxbHBfYk2F/LyUmXUmCa/9dA32SqlEPg0Nf3Biq9NzJbdoOuPyO8X2L0wTQYkSXRrNMNxYZBDWQpXRTthVJHgF/6CgXH4XyKgLDF/FviYB7WtaX5z7IvZ2TdNuMI/63+zf2Zm6bf/8kX0nn7RMRGYPMcQ0BZCslhSLSIjNf6BAfhogxv7NvCrKF4DLROLTQ6FKV4rLPhd5zmjC1EJAlcbUh23+9Bw+cTJJUpME/BXyRn9g4EZzYf9r/JyY+3nyoKZX8KPIHT2Ttn7CA+Jc2J9/ooVHyMQZ6i2kH4TbBx9cc4oX0Tp04QNGDiAR48eBEneRJdpa8P3Id6Y579EAlo2NaUzVU0WwPeHS8oiHWW1sUVk6Qx+VOZ6dLwcW5+PEQla9vQ8V96NEB1PRBEe/hRrmzGjXrykhLr8ZC+2cBuGE0mq43IGVxwRSfw7Wly6JkkLDWDeA2Z6thkb9VsWeZx3YRR1b91hpRkPRdfpwcI5q7gqLIje8VuGCbK4/+pCB8sizcHA+zhy6abQe5a9LtzND6nvER3NAZtGTmBKhaIdj7/Q+C87eIwDkb81qBRLxnKhB00HMFN4nM5VGQM3gEB0rNfToGukUYgvzzce/aelM9RUowwLul1vAiurDWjc1rx6Wimpygrc6MVwHi5v4fa4JgLXJlwKBWborsFcYXLXo9lH6Ut0quU1bbEaOUmeQB1ppsQ4ww3RY9anec1P1+VnKoUlK3mjtOW2pVQf4jLjtX1hltrLrIdhstpagqI/zq97D0Vp1i8VO4yXLBomHjUIBT9c2+SNEPeQunR8FqLDBOpyZZ4VsiGvTrLdNcT5VgEQ581+Lq4+88Po9KwUwDLc1NY158wWRN2T8quB8tB2ZSrObA/S+8BTyy0k1gZQZH6d1Yi1Sf+cePcbtRGJQIXCKqw/7PG4Sa7OKt4iXbXUaTPkjujretmlGKCfFoYGyyBPjmAH66gerZb69Aa5BcbXrXuv7C1FrsY2VHy1ChVJKUBGJgxiSaHL3SgPPCERdN9Zp3+HOwUuYAAI4jA4IwaA5FHrknLgAAA=" width="40" height="40" alt="">FarmingRunner</a>
   <div class="header-controls"><nav class="nav" aria-label="Main navigation">
-   <a href="#top">Home</a><a href="#books">Books</a><a href="#lumi">Meet Lumi</a><a href="#about">About</a><a href="#community">Community</a><a class="nav-contact" href="#contact">Contact</a>
+   <a href="#top">Home</a><a href="#books">Books</a><a href="#lumi">Meet Lumi</a><a href="#about">About</a><a href="#community">Community</a><a class="nav-contact" href="#contact">Stay Connected</a>
   </nav>
   <nav class="language" aria-label="Select language"><a href="/?v=about-14" lang="en" hreflang="en" aria-current="page">English</a><span aria-hidden="true">/</span><a href="/ko/?v=about-14" lang="ko" hreflang="ko">한국어</a></nav>
   </div>
@@ -209,10 +198,10 @@ html[lang=en] h2{font-family:Georgia,"Times New Roman",serif;font-weight:700}
    <p class="values-label">Wisdom · Health · Happiness</p>
    <p class="motto">No Rain, No Rainbow.</p>
    <p class="hero-desc">Read the investment classics, build a lasting running practice, and find more to enjoy in art, culture, and travel.</p>
-   <a class="button" href="#books">Explore the Books</a><a class="button hero-contact" href="#contact">Reader & partnership inquiries</a>
+   <a class="button" href="#books">Explore the Books</a><a class="button hero-contact" href="#contact">Stay Connected</a>
   </div></div>
  </section>
-<section class="inquiry" id="contact" aria-labelledby="contact-title"><div class="wrap"><div class="inquiry-inner"><div><p class="inquiry-kicker">FarmingRunner | Readers & Partners</p><h2 id="contact-title">Reader feedback & partnerships</h2><p class="inquiry-copy">For book feedback, publishing and media collaborations, or other inquiries, please start with a private message on Instagram or X. We will arrange follow-up through our official FarmingRunner email when formal discussions are needed.</p><p class="inquiry-note">Please do not send sensitive personal or financial information in messages.</p></div><div class="contact-actions"><a href="https://www.instagram.com/farmingrunner/" target="_blank" rel="noopener noreferrer">Instagram DM</a><a href="https://x.com/farmingrunner" target="_blank" rel="noopener noreferrer">Message on X</a></div></div></div></section>
+<section class="inquiry" id="contact" aria-labelledby="contact-title"><div class="wrap"><div class="inquiry-inner"><div><h2 id="contact-title">Stay Connected</h2><p class="inquiry-copy">For reader feedback and partnerships, message us on Instagram or X.</p><p class="inquiry-note">Please do not send sensitive personal or financial information in messages.</p></div><div class="contact-actions"><a href="https://www.instagram.com/farmingrunner/" target="_blank" rel="noopener noreferrer">Instagram DM</a><a href="https://x.com/farmingrunner" target="_blank" rel="noopener noreferrer">Message on X</a></div></div></div></section>
  <section class="block wrap" aria-labelledby="values-title">
   <h2 class="values-intro" id="values-title">Wisdom, Health, and Happiness</h2>
   <p class="values-lead">We bring what we learn from books, running, and culture into everyday life. Our three values come together in how we make decisions, set our pace, and enjoy the journey.</p>
@@ -321,13 +310,11 @@ html[lang=en] h2{font-family:Georgia,"Times New Roman",serif;font-weight:700}
    <h3 class="symbol-title">The story behind the logo</h3><p>The hills and winding path evoke a marathon and the challenges we meet along the way. The sprout stands for wisdom and growth nurtured over time. A rainbow after rain represents the hope we find after difficulty.</p>
   </div>
  </div></section>
-<section id="community" class="community" aria-labelledby="community-title"><div class="wrap">
-<div class="community-head"><p class="community-kicker">FarmingRunner Community</p><h2 id="community-title">Stay connected. Keep growing.</h2><p>Discover investment classics, fresh perspectives, new releases and stories for a wiser, healthier, happier life.</p></div>
-<div class="community-grid"><a class="social-card" href="https://www.youtube.com/@farmingrunner" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="m10 9 5 3-5 3z" fill="currentColor" stroke="none"/></svg><strong>YouTube</strong><span>Investment classics, Lumi & Clara, and new videos</span><span class="social-action">Subscribe on YouTube</span></a>
-<a class="social-card" href="https://www.instagram.com/farmingrunner/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".9" fill="currentColor" stroke="none"/></svg><strong>Instagram</strong><span>Short videos, reader updates and conversations</span><span class="social-action">Follow on Instagram</span></a>
-<a class="social-card" href="https://x.com/farmingrunner" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 3h4l13 18h-4L4 3Zm16 0L4 21"/></svg><strong>X</strong><span>Investment insights and publishing news</span><span class="social-action">Follow on X</span></a></div>
+<section id="community" class="community" aria-label="Official social channels"><div class="wrap">
+<div class="community-grid"><a class="social-card" href="https://www.youtube.com/@farmingrunner" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="m10 9 5 3-5 3z" fill="currentColor" stroke="none"/></svg><span class="social-action">Subscribe on YouTube</span></a>
+<a class="social-card" href="https://www.instagram.com/farmingrunner/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".9" fill="currentColor" stroke="none"/></svg><span class="social-action">Follow Instagram</span></a>
+<a class="social-card" href="https://x.com/farmingrunner" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 3h4l13 18h-4L4 3Zm16 0L4 21"/></svg><span class="social-action">Follow X</span></a></div>
 
-<p class="community-note">Follow without a website account or email signup.</p>
 </div></section>
 </main>
 <footer class="site-footer"><div class="wrap">
