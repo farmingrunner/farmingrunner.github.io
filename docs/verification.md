@@ -88,3 +88,5 @@
 - ui9: JS 구문 검사, 7단계 기준 및 기존 SVG/학습 로직 불변 확인. 30개 배지 한영 명칭만 변경. 실제 기존 참가자 화면 미시험.
 
 - 해외 경품 사전 안내: 한영 공지 문구 일치, 기존 규칙·날짜·응모 비활성 및 서버 불변 확인. PayPal 공식 정책 https://www.paypal.com/kr/legalhub/paypal/acceptableuse-full?locale.x=en_KR 및 FTC https://www.ftc.gov/business-guidance/resources/advertising-faqs-guide-small-business 확인. 실제 지급/지역 법률 검증 미완료.
+
+- ui10: JS 구문 검사 통과, 복사 버튼 및 기존 복원 방식 유지, 6개 HTML 메뉴 CSS 및 기존 메뉴 링크 보존 확인. 서버/데이터 무변경. 경품 실제 활성화/지급 허용 및 브라우저 실계정 미검증.
