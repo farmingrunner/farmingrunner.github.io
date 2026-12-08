@@ -79,3 +79,5 @@
 - 2026-12-08 사용자 수정 승인: SNS 발표는 홈페이지 확인 안내만(참여 ID 미공개). 홈페이지도 본인 인증된 참여 기록에서 개인 결과 확인, 당첨자에 한해 이메일/참여 ID 수령 안내. 수령 신청은 발표일 포함 15일(1/1 발표 시 1/15 23:59 KST), 공개 공지에서 복구키 언급 제거, 기존 복구 기능 유지. Worker /my-result 인증 및 public /results ID 제거, UI11 소스 반영. 관리자 추첨/감사 원본 유지. 실제 Cloudflare 재배포 및 수령 본인 확인 절차, 응모 활성화는 미완료.
 
 - 2026-12-08 운영 배포: Cloudflare Worker 932f4dac Active/100% Ready, 기존 D1 바인딩 유지, draw_audit 생성 완료. D1 조회 참가자 2명·정답 3개·추첨 감사 0건. 공개 한글 퀴즈 최신 공지 확인. /events는 정상 응답, 2026-dec enabled=0, regions=[] 상태. 경품 국가 확정 및 관리자 비밀키 설정 승인 필요. 실추첨/지급 없음.
+
+- 2026-12-08 관리자 보안: ADMIN_SECRET Cloudflare production Secret(Value encrypted) 생성 및 기존 TURNSTILE_SECRET·DB 유지 확인. 키 값은 GitHub 미저장. 추첨 실행 전 키 접근/보안 및 실제 지급·본인 확인 검증 필요. 한영 UI12 국가명 표시·성년/현지 적격성 확인 및 예정 응모 규정 추가. PayPal 공식 지원표 기반 90개 초기 후보는 법률 및 계정별 지급 가능성 미검증 때문에 운영 활성화 안전 검토에서 거절되어 D1에 적용하지 않음. /events enabled=0 regions=[] 재확인, 공개 공지는 경품 응모 준비 중으로 복원. 학습 정상 운영. 실추첨/지급 없음. 참고: https://developer.paypal.com/payouts/supported-features/ 및 https://www.paypal.com/kr/legalhub/paypal/acceptableuse-full?locale.x=en_KR .
