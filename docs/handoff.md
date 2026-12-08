@@ -38,3 +38,5 @@
 
 ### Cloudflare implementation approved 2026-12-08
 - GitHub Pages retains current URL; Worker+D1 Free chosen; no paid upgrade. Source at quiz-backend/, practice frontend /quiz/quiz.js, config /quiz/config.js (API unset). 24 bilingual original education questions (open book practice). Official records only server verified; practice mode cannot enter draws. D1 events disabled and region list empty pending legal/prize review. Cloudflare account, D1 binding, Turnstile public/secret, admin secret, actual deployment and real integration tests are still required. Never place secrets in public repo. Seed initially supplies 24 exercises; daily publishing pipeline, ongoing content verification and badge QR still pending. Lower book/video cards reuse actual approved homepage covers and thumbnail.
+
+- 공개 배포 확인: 영문 퀴즈 24문제 목록 및 연습 기록, 한글 001 도서·영상 카드와 전체 상단 메뉴 확인. Instagram https://www.instagram.com/reel/Dgq90PxBMjE/ 및 YouTube https://www.youtube.com/watch?v=ccdmzbLNKLY 사전 안내 게시 성공 상태 및 공개 링크 확인. Cloudflare 대시보드는 로그인 필요 상태. 계정 인증 후 D1, Worker, Turnstile, 배포 검증 진행. 실제 추첨은 비활성 유지.
