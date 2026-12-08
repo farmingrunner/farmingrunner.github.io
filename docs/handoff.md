@@ -85,3 +85,6 @@
 - 2026-12-08 사용자 국가 범위 변경: 한국·미국·영국·캐나다·호주·뉴질랜드·아일랜드·싱가포르·홍콩 총 9개 국가/지역 후보(KR, US, GB, CA, AU, NZ, IE, SG, HK). 학습 전 세계 개방. 이전 90개 지역 후보 폐기. Amazon KDP 판매 지역/권리 및 PayPal 수령 지원 여부와 개별 경품 규정 검증 후에만 확정 활성화. 싱가포르 GRA 사업체 자격/클래스 라이선스 조건, 홍콩 HADLA 온라인 추첨형 판매촉진 경쟁 사전 라이선스 및 현금 교환 불가 조건 확인; 허용/지급 검증 전 응모 보류. https://kdp.amazon.com/en_US/help/topic/G200652410 ; https://www.gra.gov.sg/licenses-approvals/class-licences/faq-for-trade-promotion-games-of-chance-and-lotteries ; https://www.hadla.gov.hk/el/filemanager/common/docs/forms/TPC_Application_Forms_Guide_eng.pdf . 운영 이벤트 enabled=0 유지.
 
 - 2026-12-08 국내 챌린지 운영 활성화: D1 2026-dec enabled=1 regions=[KR] 및 공개 /events 재조회 확인. 교보문고 지정 eBook E000013840395 정가 14,900원·선물하기 버튼 직접 확인, 실구매 미실행. 무료 참가 및 소액 경품 근거 사행행위규제법 제2조, 소득세법 제21·84조 검토(법률 의견서는 아님). 한영 공지 국내 한정, 해외 8지역 미활성. 기존 기록 보존. 실제 응모 20문항 달성·추첨·경품 지급은 아직 미검증.
+
+
+- 2026-12-08 국내 챌린지 SNS 정식 경품 안내: X 게시 완료 https://x.com/2129572863531511808/status/2130236454257189217 ; YouTube 공개 쇼츠 완료 https://www.youtube.com/watch?v=ZvBmUVzxRiw ; Instagram 릴스 발행 요청 ID 6b17d16b15858faa63f9aa0e (최종 발송 상태 재확인 필요). 영상 media/december-challenge-launch-kr.mp4. 기존 9개국 후보 중 국내만 활성화된 현재 운영 상태를 안내했다.
