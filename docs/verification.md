@@ -44,3 +44,10 @@
 - 실제 환경: main 커밋 2b62016b39abccfb8ff3c530d34b4617f6fd6623까지 저장. 공개 렌더링·모바일은 별도 확인 필요.
 - 독립 대조: 공식 홈페이지의 로고·메뉴·언어·SNS 링크를 재사용, 각 퀴즈 페이지에서 홈 섹션으로 이동하도록 변경. 안내 영상 3개 프레임 육안 확인, ffprobe 720×1280 H264/AAC 12초 확인.
 - 미확인: 서버 채점, 중복 제한, 누적·배지, 추첨, 경품 지급 법률·지역, 실제 동시 사용자 테스트. 정식 응모 및 당첨 약속 금지.
+
+
+### Cloudflare development / 2026-12-08
+- Automated: Node v24 syntax and 3 node:test tests pass using in-memory SQLite D1-style adapter: 24 question payload omits keys; register fail closed; wrong/duplicate/daily limit/auth/closed entry; draw 3 distinct and idempotent. Not actual D1 behavior.
+- Actual environment: source and local practice only; Cloudflare account/endpoint not provisioned; no real participant data, no prize entries.
+- Independent: hand-checked arithmetic examples; verified EN/KO choices each count 4; original illustrative content, no quotes. Current cards preserve existing official cover URLs and video thumbnail. 
+- Not tested: D1 actual concurrency, Turnstile registration, full frontend browser UI, recovery, badge download/QR, data erasure, regional and tax rules, re-draw/claim and scheduled draws. No launch until resolved.

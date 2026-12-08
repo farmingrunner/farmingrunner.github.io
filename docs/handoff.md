@@ -34,3 +34,7 @@
 - 첫 이벤트: 12/31 KST 마감, 2027/1/1 발표 예정, 20개 신규 정답, 3명 추첨. 일반 퀴즈와 배지 전세계 개방, 경품 적격 지역만 별도. 현재 사전 안내이며 정식 응모 비활성.
 - 서버 미구축. 무료 설계 후보 Cloudflare Workers+D1(추천), Supabase, Google Apps Script+Sheets. 대표님 설계 승인 전 구현하지 않음. 법률·지급 경로 및 데이터 처리 검토 필요.
 - 사전 안내 영상 media/december-challenge-preview.mp4: 공식 로고, 자체 제작 영/한 문구, 투자교육 고지; 12초 세로형, 무음. 게시 결과는 별도 기록.
+
+
+### Cloudflare implementation approved 2026-12-08
+- GitHub Pages retains current URL; Worker+D1 Free chosen; no paid upgrade. Source at quiz-backend/, practice frontend /quiz/quiz.js, config /quiz/config.js (API unset). 24 bilingual original education questions (open book practice). Official records only server verified; practice mode cannot enter draws. D1 events disabled and region list empty pending legal/prize review. Cloudflare account, D1 binding, Turnstile public/secret, admin secret, actual deployment and real integration tests are still required. Never place secrets in public repo. Seed initially supplies 24 exercises; daily publishing pipeline, ongoing content verification and badge QR still pending. Lower book/video cards reuse actual approved homepage covers and thumbnail.
