@@ -53,3 +53,8 @@
 - Not tested: D1 actual concurrency, Turnstile registration, full frontend browser UI, recovery, badge download/QR, data erasure, regional and tax rules, re-draw/claim and scheduled draws. No launch until resolved.
 
 - 실제 환경 추가: 공개 /ko/quiz/ 및 /ko/quiz/001/ 헤더와 추천 카드 표시 확인. /quiz/ 영문 페이지에 24문제 옵션 확인, Q001 정답 선택 → 누적 1, 동일 정답 재선택 후 새로고침 → 누적 1 유지(연습 기록). Instagram 및 YouTube Buffer 상태 sent와 실제 공개 URL 확인, 플랫폼 영상 재생은 미시험. Cloudflare 로그인 화면 확인, 실제 Worker/D1 배포 미완료.
+
+
+### 2026-12-08 실제 Cloudflare 배포 확인
+- D1 콘솔: 6개 업무 테이블, 24문항, 정답 인덱스 합 42 및 이벤트 enabled=0 조회. Worker 활성 버전 및 DB 바인딩 확인. 공개 /questions에서 24문항 반환 및 정답 필드 제외 확인, /events에서 disabled 및 regions=[] 확인. Turnstile 생성, 암호화된 서버 secret 확인. 정적 편집기 오류 1건 수정 후 0건. GitHub 프런트 JavaScript 구문 검사 통과 후 연결 설정 저장.
+- 미확인: GitHub Pages 신규 배포 반영/실제 Turnstile 등록 및 서버 채점, 동시성, 개인정보 삭제, QR, 추첨 및 경품 지급. 실제 회원 데이터 이전·경품 추첨 없음.
