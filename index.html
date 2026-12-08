@@ -184,6 +184,9 @@ html[lang=en] h2{font-family:Georgia,"Times New Roman",serif;font-weight:700}
 .header-social a:focus-visible{outline:2px solid #e7c98e;outline-offset:2px}
 .header-social svg{width:1.15rem;height:1.15rem}
 @media(max-width:30rem){.header-platforms{gap:.5rem}.header-social a{width:2.5rem;height:2.5rem}}
+
+/* Keep the English desktop header on one line; retain responsive wrapping on smaller screens. */
+@media(min-width:85rem){html[lang=en] .header-inner{width:min(94rem,calc(100% - 3rem));gap:1.25rem}html[lang=en] .header-controls{flex-wrap:nowrap;gap:1rem}html[lang=en] .header-controls>.nav{flex-wrap:nowrap;white-space:nowrap;gap:.85rem}html[lang=en] .header-platforms{flex-wrap:nowrap;flex-shrink:0;gap:.5rem}html[lang=en] .header-social a{width:1.85rem}}
 </style>
 </head>
 <body id="top">
