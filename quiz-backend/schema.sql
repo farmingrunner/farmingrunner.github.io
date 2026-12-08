@@ -9,3 +9,5 @@ CREATE TABLE IF NOT EXISTS drawings(event_id TEXT PRIMARY KEY REFERENCES events(
 INSERT OR IGNORE INTO events VALUES('2026-dec','2026-12-07T15:00:00.000Z','2026-12-31T15:00:00.000Z','2026-12-31T15:00:00.000Z',20,'period',0,'[]');
 
 CREATE TABLE IF NOT EXISTS daily_quiz (participant_id TEXT NOT NULL REFERENCES participants(id) ON DELETE CASCADE, day_kst TEXT NOT NULL, ids TEXT NOT NULL, cursor INTEGER NOT NULL DEFAULT 0, failures INTEGER NOT NULL DEFAULT 0, PRIMARY KEY(participant_id,day_kst));
+
+CREATE TABLE IF NOT EXISTS draw_audit(event_id TEXT PRIMARY KEY REFERENCES events(id),drawn_at TEXT NOT NULL,participant_count INTEGER NOT NULL,eligible_count INTEGER NOT NULL,criteria TEXT NOT NULL,manifest TEXT NOT NULL,manifest_hash TEXT NOT NULL,algorithm TEXT NOT NULL,random_indices TEXT NOT NULL,winners TEXT NOT NULL,alternates TEXT NOT NULL);
