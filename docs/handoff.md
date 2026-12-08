@@ -45,3 +45,5 @@
 ### 2026-12-08 Cloudflare 실제 배포
 - D1 farmingrunner-quiz 생성, 6개 업무 테이블과 24개 이중언어 문항 등록 (정답 인덱스 합 42). Worker farmingrunner-quiz 배포 및 DB 바인딩 완료. 공개 API https://farmingrunner-quiz.farmingrunner.workers.dev . Turnstile 공식 github.io 호스트와 서버 암호화 secret 설정.
 - quiz/config.js에 공개 sitekey와 API를 연결하고 명시적인 익명 ID 생성 버튼 추가. 경품 event enabled=0, regions=[]; ADMIN_SECRET 미설정. 법률 및 지급 경로 검토, 실제 등록 및 채점 통합 시험, 개인정보 고지/삭제, 배지 QR, 자동 추첨과 새 문제 자동화 남음. 공개 소스/연습 JSON에 정답이 있어 오픈북 교육 방식이며 부정 응모 완전 방지 불가.
+
+- 2026-12-08 UI 개선: 참여 ID는 FR-앞8-뒤4 표시용으로 축약 (DB UUID 유지); 복구키 FR1- 접두어 + 43자리 base64url, 기존 64자리 hex 호환, 복사 및 비공개 파일 저장. QR은 외부 서비스 비밀 유출 방지 위해 미사용. 객관식 번호와 이전/다음 버튼, #001 중복 카드 삭제. 경품 비활성 유지.
