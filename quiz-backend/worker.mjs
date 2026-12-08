@@ -15,12 +15,30 @@ async function authenticate(req,db){const h=req.headers.get('Authorization')||''
 async function captcha(token,env){if(!env.TURNSTILE_SECRET||typeof token!=='string'||token.length>2048)return false;const body=new URLSearchParams({secret:env.TURNSTILE_SECRET,response:token});const resp=await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify',{method:'POST',body});if(!resp.ok)return false;const r=await resp.json();return r.success===true&&r.hostname==='farmingrunner.github.io'&&r.action==='register';}
 function unbiasedIndex(n){if(!Number.isSafeInteger(n)||n<1||n>0xffffffff)throw Error('invalid count');const lim=2**32-(2**32%n);let x;do{x=crypto.getRandomValues(new Uint32Array(1))[0]}while(x>=lim);return x%n}
 export function choose(ids,n=3){const remaining=[...ids],out=[];while(remaining.length&&out.length<n)out.push(remaining.splice(unbiasedIndex(remaining.length),1)[0]);return out}
+async function daily(db,pid,t){
+ const day=dayKST(t);
+ let row=await first(db,'SELECT * FROM daily_quiz WHERE participant_id=? AND day_kst=?',pid,day);
+ if(!row){
+  const done=await all(db,'SELECT question_id FROM correct_answers WHERE participant_id=? AND day_kst=? ORDER BY answered_at,question_id',pid,day);
+  const fresh=await all(db,'SELECT id FROM questions WHERE release_at<=? AND NOT EXISTS (SELECT 1 FROM correct_answers WHERE participant_id=? AND question_id=questions.id) ORDER BY id LIMIT ?',t,pid,Math.max(0,3-done.length));
+  const ids=[...done.map(x=>x.question_id),...fresh.map(x=>x.id)];
+  await run(db,'INSERT OR IGNORE INTO daily_quiz VALUES(?,?,?,?,?)',pid,day,JSON.stringify(ids),done.length,0);
+  row=await first(db,'SELECT * FROM daily_quiz WHERE participant_id=? AND day_kst=?',pid,day);
+ }
+ return {...row,list:JSON.parse(row.ids)};
+}
+async function dailyView(db,s){
+ const locked=[0,1,2].some(i=>Math.floor(s.failures/4**i)%4>=3), complete=s.cursor>=s.list.length;
+ const q=locked||complete?null:await first(db,'SELECT id,en,ko FROM questions WHERE id=?',s.list[s.cursor]);
+ const safe=q?{id:q.id,en:{q:JSON.parse(q.en).q,options:JSON.parse(q.en).options},ko:{q:JSON.parse(q.ko).q,options:JSON.parse(q.ko).options}}:null;
+ return {day:s.day_kst,position:s.cursor+1,size:s.list.length,failures:s.failures,mistakes:Math.floor(s.failures/4**s.cursor)%4,locked,complete,question:safe};
+}
 export async function handle(req,env){
  const u=new URL(req.url),p=u.pathname,db=env.DB,t=now(),method=req.method;
  if(req.headers.get('Origin')&&req.headers.get('Origin')!==ORIGIN)return fail('origin denied',403);
  if(method==='OPTIONS')return reply({},false?204:200);
- if(method==='GET'&&p==='/health')return reply({ok:true,version:1});
- if(method==='GET'&&p==='/questions'){let rows=await all(db,'SELECT id,en,ko FROM questions WHERE release_at<=? ORDER BY id',t);return reply(rows.map(r=>{const en=JSON.parse(r.en),ko=JSON.parse(r.ko);return{id:r.id,en:{q:en.q,options:en.options},ko:{q:ko.q,options:ko.options}}}));}
+ if(method==='GET'&&p==='/health')return reply({ok:true,version:2});
+
  if(method==='GET'&&p==='/events'){const rows=await all(db,'SELECT id,start_at,end_at,draw_at,threshold,kind,enabled,regions FROM events ORDER BY start_at');return reply(rows.map(r=>({...r,regions:JSON.parse(r.regions)})));}
  if(method==='GET'&&p.startsWith('/results/')){const r=await first(db,'SELECT * FROM drawings WHERE event_id=?',p.slice(9));return r?reply({...r,winners:JSON.parse(r.winners)}):fail('not published',404);}
  if(method==='GET'&&p.startsWith('/badge/')){const who=p.slice(7);if(!/^[a-f0-9-]{36}$/.test(who))return fail('invalid id');const r=await first(db,'SELECT COUNT(a.question_id) AS count FROM participants p LEFT JOIN correct_answers a ON p.id=a.participant_id WHERE p.id=? GROUP BY p.id',who);return r?reply({id:who,count:r.count,levels:[10,20,30,50,100,200,365].filter(x=>x<=r.count)}):fail('not found',404);}
@@ -28,7 +46,20 @@ export async function handle(req,env){
  if(p==='/admin/draw'&&method==='POST'){if(!env.ADMIN_SECRET||req.headers.get('Authorization')!=='Bearer '+env.ADMIN_SECRET)return fail('not authorized',401);const b=await req.json(),event=await first(db,'SELECT * FROM events WHERE id=?',b.event);if(!event||!event.enabled||t<event.draw_at||t<event.end_at)return fail('draw unavailable',409);const existing=await first(db,'SELECT * FROM drawings WHERE event_id=?',event.id);if(existing)return reply({...existing,winners:JSON.parse(existing.winners)});const ids=(await all(db,'SELECT participant_id FROM entries WHERE event_id=? ORDER BY participant_id',event.id)).map(x=>x.participant_id);const hash=await sha(JSON.stringify(ids)),winners=choose(ids,3);await run(db,'INSERT OR IGNORE INTO drawings VALUES(?,?,?,?,?)',event.id,t,ids.length,hash,JSON.stringify(winners));const saved=await first(db,'SELECT * FROM drawings WHERE event_id=?',event.id);return reply({...saved,winners:JSON.parse(saved.winners)});}
  const participant=await authenticate(req,db);if(!participant)return fail('invalid participant key',401);const pid=participant.id;
  if(method==='GET'&&p==='/progress'){const rows=await all(db,'SELECT question_id,answered_at,day_kst FROM correct_answers WHERE participant_id=? ORDER BY question_id',pid);return reply({id:pid,total:rows.length,today:rows.filter(r=>r.day_kst===dayKST(t)).length,correct:rows.map(r=>r.question_id),answers:rows.map(r=>({id:r.question_id,at:r.answered_at})),levels:[10,20,30,50,100,200,365].filter(x=>x<=rows.length)});}
- if(method==='POST'&&p==='/answer'){const b=await req.json();if(!Number.isInteger(b.id)||!Number.isInteger(b.choice)||b.choice<0||b.choice>3)return fail('invalid answer');const q=await first(db,'SELECT * FROM questions WHERE id=? AND release_at<=?',b.id,t);if(!q)return fail('question unavailable',404);const correct=b.choice===q.correct;let credited=false;if(correct){const r=await run(db,'INSERT OR IGNORE INTO correct_answers SELECT ?,?,?,? WHERE (SELECT COUNT(*) FROM correct_answers WHERE participant_id=? AND day_kst=?)<3',pid,q.id,t,dayKST(t),pid,dayKST(t));credited=r.meta.changes===1;}return reply({correct,credited,explanation:{en:JSON.parse(q.en).explanation,ko:JSON.parse(q.ko).explanation}});}
+ if(method==='GET'&&p==='/questions')return reply(await dailyView(db,await daily(db,pid,t)));
+ if(method==='POST'&&p==='/answer'){
+  const b=await req.json();if(!Number.isInteger(b.id)||!Number.isInteger(b.choice)||b.choice<0||b.choice>3)return fail('invalid answer');
+  const s=await daily(db,pid,t);if([0,1,2].some(i=>Math.floor(s.failures/4**i)%4>=3)||s.cursor>=s.list.length||b.id!==s.list[s.cursor]||b.day!==s.day_kst||b.position!==s.cursor+1||b.failures!==s.failures)return fail('question unavailable or stale',409);
+  const q=await first(db,'SELECT * FROM questions WHERE id=? AND release_at<=?',b.id,t);if(!q)return fail('question unavailable',404);
+  const correct=b.choice===q.correct, where='participant_id=? AND day_kst=? AND cursor=? AND failures=?', args=[pid,s.day_kst,s.cursor,s.failures];
+  const update=query(db,'UPDATE daily_quiz SET cursor=?,failures=? WHERE '+where,correct?s.cursor+1:0,s.failures+(correct?0:4**s.cursor),...args);
+  let credited=false;
+  if(correct){
+   const insert=query(db,'INSERT OR IGNORE INTO correct_answers SELECT ?,?,?,? WHERE EXISTS (SELECT 1 FROM daily_quiz WHERE '+where+') AND (SELECT COUNT(*) FROM correct_answers WHERE participant_id=? AND day_kst=?)<3',pid,q.id,t,s.day_kst,...args,pid,s.day_kst);
+   const [i,u]=await db.batch([insert,update]);if(u.meta.changes!==1)return fail('question unavailable or stale',409);credited=i.meta.changes===1;
+  }else{const u=await update.run();if(u.meta.changes!==1)return fail('question unavailable or stale',409);}
+  return reply({correct,credited,...(correct?{explanation:{en:JSON.parse(q.en).explanation,ko:JSON.parse(q.ko).explanation}}:{}),daily:await dailyView(db,await daily(db,pid,t))});
+ }
  if(method==='POST'&&p==='/enter'){const b=await req.json(),e=await first(db,'SELECT * FROM events WHERE id=?',b.event);if(!e||!e.enabled||t<e.start_at||t>=e.end_at)return fail('entry closed',409);if(b.adult!==true||b.acceptRules!==true||!JSON.parse(e.regions).includes(b.region))return fail('not eligible',403);const count=await first(db,'SELECT COUNT(*) AS n FROM correct_answers WHERE participant_id=? AND (?=\'lifetime\' OR (answered_at>=? AND answered_at<?))',pid,e.kind,e.start_at,e.end_at);if(count.n<e.threshold)return fail('threshold not reached',409);await run(db,'INSERT OR IGNORE INTO entries VALUES(?,?,?,?)',e.id,pid,b.region,t);return reply({entered:true,event:e.id,id:pid});}
  return fail('not found',404)
 }
