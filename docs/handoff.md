@@ -88,3 +88,5 @@
 
 
 - 2026-12-08 국내 챌린지 SNS 정식 경품 안내: X 게시 완료 https://x.com/2129572863531511808/status/2130236454257189217 ; YouTube 공개 쇼츠 완료 https://www.youtube.com/watch?v=ZvBmUVzxRiw ; Instagram 릴스 발행 요청 ID 6b17d16b15858faa63f9aa0e (최종 발송 상태 재확인 필요). 영상 media/december-challenge-launch-kr.mp4. 기존 9개국 후보 중 국내만 활성화된 현재 운영 상태를 안내했다.
+
+- 2026-12-08 UI13: 한국어 데스크톱 헤더 75rem 이상에서 폭 확대 및 메뉴 한 줄 CSS, 신규 등록 복구키 저장 팝업 제거; 기존 브라우저 자동 저장·복사·복원 유지. X 영어 공지 https://twitter.com/farmingrunner/status/2130238957229088903 및 Instagram 정식 릴스 https://www.instagram.com/reel/DgrtlNlzBlZ/ 발송 확인. 해외 8지역 미활성, 홍콩 사전 허가 요구 및 싱가포르 조건 미충족 확인 필요. 기존 사전 안내 영상 공개 상태 유지.
