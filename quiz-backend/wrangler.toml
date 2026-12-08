@@ -2,8 +2,7 @@ name = "farmingrunner-quiz"
 main = "worker.mjs"
 compatibility_date = "2026-12-08"
 workers_dev = true
-# Bind DB to a separately provisioned D1 database. Never commit an API token.
-# [[d1_databases]]
-# binding = "DB"
-# database_name = "farmingrunner-quiz"
-# database_id = "<actual D1 database ID>"
+[[d1_databases]]
+binding = "DB"
+database_name = "farmingrunner-quiz"
+database_id = "6bd27b8e-aa46-41c7-90c1-4ab403ee54fc"
