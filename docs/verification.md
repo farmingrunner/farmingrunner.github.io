@@ -86,3 +86,5 @@
 - ui8: JS 구문 검사 통과, 기존 일일 한도·오답·배지 기준 변경 없음. 0개 남음 → 다음 자정 3개, 2개 남음 → 즉시 2개, 잠금·2개 남음 → 다음 자정 5개, 문항 소진 → 추가 공개 안내로 코드 독립 대조. 비활성 이벤트 행 미표시. 실제 기존 참가자 계정/공개 배포 확인은 별도.
 
 - ui9: JS 구문 검사, 7단계 기준 및 기존 SVG/학습 로직 불변 확인. 30개 배지 한영 명칭만 변경. 실제 기존 참가자 화면 미시험.
+
+- 해외 경품 사전 안내: 한영 공지 문구 일치, 기존 규칙·날짜·응모 비활성 및 서버 불변 확인. PayPal 공식 정책 https://www.paypal.com/kr/legalhub/paypal/acceptableuse-full?locale.x=en_KR 및 FTC https://www.ftc.gov/business-guidance/resources/advertising-faqs-guide-small-business 확인. 실제 지급/지역 법률 검증 미완료.
