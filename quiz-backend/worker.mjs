@@ -18,7 +18,7 @@ export function choose(ids,n=3){const remaining=[...ids],out=[];while(remaining.
 export async function handle(req,env){
  const u=new URL(req.url),p=u.pathname,db=env.DB,t=now(),method=req.method;
  if(req.headers.get('Origin')&&req.headers.get('Origin')!==ORIGIN)return fail('origin denied',403);
- if(method==='OPTIONS')return reply({},204===200?204:200);
+ if(method==='OPTIONS')return reply({},false?204:200);
  if(method==='GET'&&p==='/health')return reply({ok:true,version:1});
  if(method==='GET'&&p==='/questions'){let rows=await all(db,'SELECT id,en,ko FROM questions WHERE release_at<=? ORDER BY id',t);return reply(rows.map(r=>{const en=JSON.parse(r.en),ko=JSON.parse(r.ko);return{id:r.id,en:{q:en.q,options:en.options},ko:{q:ko.q,options:ko.options}}}));}
  if(method==='GET'&&p==='/events'){const rows=await all(db,'SELECT id,start_at,end_at,draw_at,threshold,kind,enabled,regions FROM events ORDER BY start_at');return reply(rows.map(r=>({...r,regions:JSON.parse(r.regions)})));}
