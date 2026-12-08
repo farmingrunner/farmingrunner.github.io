@@ -1,2 +1,2 @@
-// Production API and public Turnstile site key are intentionally unset until provisioned and verified.
-window.FR_QUIZ_CONFIG={api:'',sitekey:''};
+// Public API and Turnstile site key (not secret).
+window.FR_QUIZ_CONFIG={api:'https://farmingrunner-quiz.farmingrunner.workers.dev',sitekey:'0x4AAAAAAGlchRJXJn5c-J7t'};
