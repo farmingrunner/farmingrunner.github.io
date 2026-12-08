@@ -51,3 +51,5 @@
 - Actual environment: source and local practice only; Cloudflare account/endpoint not provisioned; no real participant data, no prize entries.
 - Independent: hand-checked arithmetic examples; verified EN/KO choices each count 4; original illustrative content, no quotes. Current cards preserve existing official cover URLs and video thumbnail. 
 - Not tested: D1 actual concurrency, Turnstile registration, full frontend browser UI, recovery, badge download/QR, data erasure, regional and tax rules, re-draw/claim and scheduled draws. No launch until resolved.
+
+- 실제 환경 추가: 공개 /ko/quiz/ 및 /ko/quiz/001/ 헤더와 추천 카드 표시 확인. /quiz/ 영문 페이지에 24문제 옵션 확인, Q001 정답 선택 → 누적 1, 동일 정답 재선택 후 새로고침 → 누적 1 유지(연습 기록). Instagram 및 YouTube Buffer 상태 sent와 실제 공개 URL 확인, 플랫폼 영상 재생은 미시험. Cloudflare 로그인 화면 확인, 실제 Worker/D1 배포 미완료.
